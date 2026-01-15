@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Events Calendar</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Events Calendar</h1>
+        <p>Upcoming seminars and workshops.</p>
+        
+        <select id="eventFilter">
+            <option value="all">All Events</option>
+            <option value="lecture">Lectures</option>
+            <option value="workshop">Workshops</option>
+        </select>
+
+        <div class="calendar-grid" id="calendar">
+            </div>
+    </main>
+
+    <script>
+        // Simple script to render a static calendar for demo
+        const events = [
+            { day: 5, title: "Macro Seminar", type: "lecture" },
+            { day: 12, title: "Data Workshop", type: "workshop" },
+            { day: 24, title: "Guest Speaker", type: "lecture" }
+        ];
+
+        const grid = document.getElementById('calendar');
+        
+        // Add Headers (Mon, Tue, etc)
+        const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        days.forEach(d => grid.innerHTML += `<div class="calendar-header">${d}</div>`);
+
+        // Add 30 Empty Days + Events
+        for(let i=1; i<=30; i++) {
+            let content = `<strong>${i}</strong>`;
+            const event = events.find(e => e.day === i);
+            if(event) {
+                content += `<div class="event-tag">${event.title}</div>`;
+            }
+            grid.innerHTML += `<div class="calendar-day">${content}</div>`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Analysts</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+
+    <h1>Meet Our Analysts</h1>
+    <div id="analyst-list">Loading...</div>
+
+    <div id="bookingModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Book Meeting</h2>
+            <form id="bookingForm">
+                <input type="hidden" id="analystName">
+                <input type="text" id="userName" placeholder="Your Name" required>
+                <input type="email" id="userEmail" placeholder="Your Email" required>
+                <input type="date" id="date" required>
+                <br><br>
+                <button type="submit">Confirm Booking</button>
+                <button type="button" onclick="closeModal()" style="background:red">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/analysts.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Publications Library</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Publications</h1>
+        <input type="text" id="searchInput" placeholder="Search by title or author..." onkeyup="filterPubs()">
+        
+        <div class="card-grid" id="pubList">
+            <div class="card pub-item">
+                <h3>The Future of AI in Banking</h3>
+                <p><strong>Author:</strong> Dr. Sarah Smith</p>
+                <p>An in-depth analysis of algorithmic trading trends.</p>
+                <button>Download PDF</button>
+            </div>
+            <div class="card pub-item">
+                <h3>Geopolitics of 2025</h3>
+                <p><strong>Author:</strong> Prof. John Doe</p>
+                <p>Strategic forecast for the upcoming fiscal year.</p>
+                <button>Download PDF</button>
+            </div>
+            <div class="card pub-item">
+                <h3>Sustainable Energy Models</h3>
+                <p><strong>Author:</strong> Dr. Emily White</p>
+                <p>Reviewing green energy transitions in Europe.</p>
+                <button>Download PDF</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function filterPubs() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('pub-item');
+
+            for (let card of cards) {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? "block" : "none";
+            }
+        }
+    </script>
+</body>
+</html>

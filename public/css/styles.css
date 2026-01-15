@@ -1,0 +1,167 @@
+/* public/css/styles.css */
+
+:root {
+    /* --- 🎨 COLORS --- */
+    --primary-red: rgba(122, 23, 23, 0.95); /* Deep Red for Nav */
+    --primary-solid: #7a1717;               /* Solid Red for Buttons/Text */
+    --accent-gold: #d4a017;                 /* Gold Accents */
+    --text-dark: #1a1a1a;                   /* Black text */
+    --text-white: #ffffff;                  /* White text */
+    
+    /* --- 🧊 CARD VARIABLES --- */
+    --glass-bg: rgba(255, 255, 255, 0.95);  /* White cards */
+    --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+    --glass-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    
+    /* --- 🧹 CLEAN BACKGROUND (No Image) --- */
+    background-color: #f0f2f5; /* Light Grey - Professional & Clean */
+    min-height: 100vh;
+}
+
+/* --- NAVIGATION BAR --- */
+nav {
+    background: var(--primary-red);
+    color: var(--text-white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo { 
+    font-size: 1.4rem; 
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    letter-spacing: 0.5px;
+}
+
+nav .logo img {
+    height: 45px;
+    width: auto;
+    background: white;
+    padding: 3px;
+    border-radius: 4px;
+}
+
+nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+nav a { 
+    color: rgba(255,255,255,0.9); 
+    text-decoration: none; 
+    font-size: 0.95rem; 
+    font-weight: 600; 
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+nav a:hover { color: var(--accent-gold); }
+
+/* --- MAIN LAYOUT --- */
+main { 
+    max-width: 1000px; 
+    margin: 3rem auto; 
+    padding: 0 20px; 
+}
+
+/* --- CARDS & CONTAINERS --- */
+.card, .hero, .calendar-day, form, .modal-content, .analyst-card, .pub-item {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 2rem;
+    
+    /* Red Accent Line */
+    border-left: 6px solid var(--primary-solid); 
+}
+
+/* --- TEXT --- */
+h1 { 
+    color: var(--primary-solid); 
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+h2, h3 { 
+    color: var(--primary-solid); 
+    font-weight: 700;
+}
+
+/* --- 🔴 BUTTONS (ALL RED) --- */
+/* We use !important to override any inline styles you might have */
+button { 
+    background-color: var(--primary-solid) !important; 
+    color: var(--text-white) !important;
+    border: none; 
+    padding: 12px 25px; 
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer; 
+    border-radius: 5px;
+    transition: background 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+button:hover { 
+    background-color: #5c1111 !important; /* Darker Red on Hover */
+    transform: translateY(-2px);
+}
+
+/* --- CALENDAR --- */
+.calendar-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 10px; 
+}
+
+.calendar-day { 
+    min-height: 100px; 
+    margin: 0;
+    padding: 10px;
+    background: white;
+    border-left: 1px solid #ddd; /* Simple border for days */
+}
+
+.calendar-header {
+    background: var(--primary-solid);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.event-tag {
+    background: var(--accent-gold);
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 3px;
+    margin-top: 5px;
+}
+
+/* --- FOOTER --- */
+footer { 
+    text-align: center; 
+    padding: 30px; 
+    background: var(--primary-solid);
+    color: var(--text-white); 
+    border-top: 5px solid var(--accent-gold);
+    margin-top: 4rem; 
+}
